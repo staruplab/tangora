@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "TONG ORA — Salary & OT Management",
-  "short_name": "TONG ORA",
-  "description": "จัดการเงินเดือน ชั่วโมง OT วันลา โบนัส และรายได้ในที่เดียว",
+  "name": "I HAVE MONEY — Salary & OT Management",
+  "short_name": "I HAVE MONEY",
+  "description": "จัดการเงินเดือน ชั่วโมง OT วันลา โบนัส รายได้ และประมาณการภาษีในที่เดียว",
   "lang": "th-TH",
   "start_url": "./index.html",
   "scope": "./",
