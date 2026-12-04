@@ -172,6 +172,8 @@ body[data-tone] .modalback{background:rgba(8,14,30,.55)}
 .shiftrate{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:11px;color:var(--muted);flex-wrap:wrap}
 .shiftrate input{width:90px;text-align:center;padding:7px;border:1px solid var(--line);border-radius:9px}
 @media(max-width:520px){.shiftgrid{grid-template-columns:1fr}}
+.histlist{display:grid;gap:12px;margin-top:16px}.histcard{padding:0!important;overflow:hidden}.histcard summary{list-style:none;cursor:pointer;padding:16px 18px}.histcard summary::-webkit-details-marker{display:none}.histhead{display:flex;justify-content:space-between;align-items:center;gap:12px}.histnet{font-size:17px}.histcard[open] .histnet{color:var(--green)}.histchips{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}.histchips .tag{font-size:10px;padding:4px 9px;background:var(--panel2);color:var(--muted)}.histchips .tag.up{background:#54d6a022;color:var(--green)}.histchips .tag.down{background:#ff71821c;color:var(--red)}.histbody{padding:4px 18px 18px;border-top:1px solid var(--line)}.histbody table{min-width:0}.histbody h4{margin:16px 0 4px;font-size:12px;color:var(--muted);font-weight:600}.histactions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+@media(max-width:700px){#histSummary{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#histSummary .card{padding:13px}#histSummary .statvalue{font-size:18px}#histSummary .stathead{font-size:11px}}
 </style>
 <meta name="theme-color" content="#f7f9fc">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -202,6 +204,7 @@ body[data-tone] .modalback{background:rgba(8,14,30,.55)}
 <button class="active" data-page="dashboard"><span class="ico">◫</span>Dashboard</button>
 <button data-page="calendar"><span class="ico">▦</span>OT Calendar</button>
 <button data-page="transactions"><span class="ico">⇄</span>Income & Expenses</button>
+<button data-page="history"><span class="ico">◷</span>History</button>
 <button data-page="analytics"><span class="ico">⌁</span>Analytics</button>
 <button data-page="goals"><span class="ico">◎</span>Goals</button>
 <button data-page="settings"><span class="ico">⚙</span>Settings</button>
@@ -233,6 +236,7 @@ body[data-tone] .modalback{background:rgba(8,14,30,.55)}
 <section class="page" id="page-calendar"><div class="calendarlayout"><div class="card"><div class="calhead"><div><strong id="monthName">Month</strong><div class="small muted">เลือกวันที่เพื่อเพิ่ม OT / วันลา / วันหยุด</div></div><div class="row"><button class="btn secondary" onclick="changeMonth(-1)">‹</button><button class="btn secondary" onclick="goToday()">วันนี้</button><button class="btn secondary" onclick="changeMonth(1)">›</button></div></div><div class="calgrid" id="calendarGrid"></div><div class="row small muted" style="margin-top:14px;flex-wrap:wrap"><span>🟢 OT</span><span>🟣 วันลา</span><span>🟡 วันหยุด</span><span>🔵 รายการอื่น</span></div></div><div class="card"><div class="row"><div><b>รายละเอียดวันที่เลือก</b><div class="small muted" id="selectedDateLabel">เลือกวันที่บนปฏิทิน</div></div><button class="btn" onclick="openModal('entry')">＋ เพิ่มข้อมูล</button></div><div id="dayDetails" class="list" style="margin-top:18px"><div class="empty">เลือกวันที่เพื่อดูหรือบันทึกข้อมูล</div></div><div class="sectionhead"><div><h2>วันหยุดประจำปี</h2><p>เพิ่มวันหยุดขององค์กรหรือวันหยุดพิเศษ</p></div></div><button class="btn secondary" style="width:100%" onclick="openModal('holiday')">＋ เพิ่มวันหยุด</button></div></div></section>
 <section class="page" id="page-transactions"><div class="row" style="margin-bottom:16px;flex-wrap:wrap"><div><h2 style="font-size:17px;margin:0">Income & Expenses</h2><div class="small muted">จัดการรายได้พิเศษและรายการหัก</div></div><button class="btn" onclick="openModal('entry')">＋ เพิ่มรายการ</button></div><div class="grid stats"><div class="card"><div class="stathead">รายได้พิเศษปีนี้</div><div class="statvalue" id="extraIncome">฿0</div></div><div class="card"><div class="stathead">รายการหักปีนี้</div><div class="statvalue" id="deductionTotal">฿0</div></div><div class="card"><div class="stathead">โบนัสสะสมปีนี้</div><div class="statvalue" id="bonusTotal">฿0</div></div><div class="card"><div class="stathead">รายได้อื่นสุทธิปีนี้</div><div class="statvalue" id="otherNet">฿0</div></div></div><div class="card tablewrap"><table><thead><tr><th>วันที่</th><th>รายละเอียด</th><th>ประเภท</th><th>หมายเหตุ</th><th>จำนวนเงิน</th><th></th></tr></thead><tbody id="transactionRows"></tbody></table></div><div class="sectionhead"><div><h2>ประวัติการลาและเอกสารแนบ</h2><p>ดูเหตุผล วันที่ลา และภาพเอกสารประกอบ</p></div><button class="btn" onclick="openLeaveModal()">＋ บันทึกการลา</button></div><div class="card tablewrap"><table><thead><tr><th>วันที่บันทึก</th><th>ประเภทลา</th><th>ช่วงวันที่ลา</th><th>วัน/ชั่วโมง</th><th>เหตุผล</th><th>เอกสาร</th></tr></thead><tbody id="leaveRows"></tbody></table></div></section>
 <section class="page" id="page-analytics"><div class="grid two"><div class="card"><b>รายได้ย้อนหลัง</b><div class="small muted">รายได้รวมแยกตามเดือน</div><div class="chart" id="analyticsChart"></div></div><div class="card"><b>โบนัสรายปี</b><div class="small muted">จำนวนเงินและจำนวนเดือนโบนัส</div><div id="bonusYears" class="list" style="margin-top:18px"></div></div></div><div class="sectionhead"><div><h2>สรุป OT แยกตามอัตรา</h2><p>ชั่วโมงและมูลค่ารวมในปีนี้</p></div></div><div class="card" id="rateStats"></div><div class="sectionhead"><div><h2>ประวัติรายได้รายเดือน</h2><p>เงินเดือน + OT + รายได้อื่น − รายการหัก</p></div></div><div class="card tablewrap"><table><thead><tr><th>เดือน</th><th>เงินเดือน</th><th>OT</th><th>รายได้อื่น</th><th>รายการหัก</th><th>สุทธิ</th></tr></thead><tbody id="monthlyRows"></tbody></table></div></section>
+<section class="page" id="page-history"><div class="sectionhead" style="margin-top:0"><div><h2>ประวัติรายเดือน</h2><p>ย้อนดูเงินเดือน OT ค่ากะ และรายการหักของแต่ละรอบตัดเงินเดือน แตะที่รอบเพื่อดูรายละเอียด</p></div><div class="slipactions"><select id="histYear" onchange="histYear=this.value;renderHistory()"></select><button class="btn secondary" onclick="exportPayslip(true,histYear+'-01')">⬇ Excel ทั้งปี</button></div></div><div class="grid three" id="histSummary"></div><div class="histlist" id="histList"></div></section>
 <section class="page" id="page-goals"><div class="grid two"><div class="card"><div class="eyebrow">MONTHLY TARGET</div><h2 style="font-size:20px">เป้าหมายรายได้</h2><p class="small muted">กำหนดเป้าหมายและติดตามความคืบหน้า</p><div class="field" style="margin:20px 0"><label>เป้าหมายรายได้ต่อเดือน (บาท)</label><input id="goalInput" type="number" min="0" placeholder="เช่น 45000"></div><button class="btn" onclick="requestSave(saveGoal, &quot;ยืนยันการบันทึกเป้าหมาย&quot;, &quot;ระบบจะบันทึกเป้าหมายรายได้ที่คุณกรอกไว้&quot;)">บันทึกเป้าหมาย</button></div><div class="card"><div class="eyebrow">SAVING YOUR FUTURE</div><h2 style="font-size:20px">Salary Forecast</h2><p class="small muted">ทดลองเพิ่มชั่วโมง OT เพื่อประเมินรายได้</p><div class="fcgrid" id="forecastRates"><div class="card"><div class="small muted">OT X1</div><label class="small muted">ชั่วโมง</label><input id="fcH1" type="number" min="0" step=".25" value="0" inputmode="decimal" oninput="forecast()"><b class="big" id="forecastX1">฿0</b></div><div class="card"><div class="small muted">OT X1.5</div><label class="small muted">ชั่วโมง</label><input id="fcH15" type="number" min="0" step=".25" value="0" inputmode="decimal" oninput="forecast()"><b class="big" id="forecastX15">฿0</b></div><div class="card"><div class="small muted">OT X2</div><label class="small muted">ชั่วโมง</label><input id="fcH2" type="number" min="0" step=".25" value="0" inputmode="decimal" oninput="forecast()"><b class="big" id="forecastX2">฿0</b></div><div class="card"><div class="small muted">OT X3</div><label class="small muted">ชั่วโมง</label><input id="fcH3" type="number" min="0" step=".25" value="0" inputmode="decimal" oninput="forecast()"><b class="big" id="forecastX3">฿0</b></div></div><div class="card"><div class="row"><span class="small muted">รวม OT ที่ทดลอง (<span id="forecastHrs">0</span> ชม.)</span><b class="big" id="forecastTotal">฿0</b></div><div class="row small muted" style="margin-top:8px"><span>รายได้สุทธิรอบนี้ถ้ารวม OT นี้</span><b id="forecastNet">฿0</b></div><div class="small muted" style="margin-top:8px">ฐานค่าแรง <span id="forecastHourly">฿0</span>/ชม. · กรอกชั่วโมงแยกตามอัตรา X1, X1.5, X2, X3</div></div></div></div></section>
 <section class="page" id="page-settings"><div class="grid two"><div class="card"><div class="row"><div><b>ข้อมูลเงินเดือน</b><div class="small muted">กำหนดฐานเงินเดือนและอัตราค่าล่วงเวลา</div></div><span class="tag">PROFILE</span></div><div class="formgrid" style="margin-top:18px"><div class="field full"><label>ชื่อที่แสดง</label><input id="sName" placeholder="ชื่อของคุณ"></div><div class="field full"><label>เงินเดือนฐาน (บาท/เดือน)</label><input id="sSalary" type="number" min="0"></div><div class="field"><label>ชั่วโมงทำงานปกติต่อวัน</label><input id="sHours" type="number" min="1" value="9"></div><div class="field"><label>วันทำงานต่อเดือน (ใช้คำนวณค่าแรง)</label><input id="sDays" type="number" min="1" value="30"></div><div class="field full"><div class="notice" id="hourlyPreview">—</div></div><div class="field"><label>ค่าเดินทาง (เงินได้ประจำ/เดือน)</label><input id="sAllowTravel" type="number" min="0"></div><div class="field"><label>เงินได้ประจำอื่น ๆ /เดือน</label><input id="sAllowOther" type="number" min="0"></div><div class="field"><label>ค่ากะกลางคืน (บาท/วัน)</label><input id="sShiftRate" type="number" min="0" value="50"></div><div class="field"><label>อัตรา X1</label><input id="r1" type="number" step=".01" value="1"></div><div class="field"><label>อัตรา X1.5</label><input id="r15" type="number" step=".01" value="1.5"></div><div class="field"><label>อัตรา X2</label><input id="r2" type="number" step=".01" value="2"></div><div class="field"><label>อัตรา X3</label><input id="r3" type="number" step=".01" value="3"></div></div></div>
 <div class="card"><b>รอบเงินเดือน</b><div class="small muted">กำหนดวันตัดรอบและวันเงินเดือนออก</div><div class="formgrid" style="margin-top:18px"><div class="field"><label>วันเริ่มรอบ (คำนวณอัตโนมัติ)</label><input id="sCutStart" type="number" min="1" max="31" value="26" readonly></div><div class="field"><label>วันตัดรอบ (วันสุดท้ายของรอบ 1–31)</label><input id="sCutEnd" type="number" min="1" max="31" value="30"></div><div class="field"><label>วันเงินเดือนออก (ของเดือนถัดจากรอบตัด)</label><input id="sPayday" type="number" min="1" max="31" value="25"></div><div class="field"><label>เป้าหมายรายได้ต่อเดือน</label><input id="sGoal" type="number" min="0"></div></div><div class="notice">ระบบจะใช้วันเงินเดือนออกเพื่อคำนวณจำนวนวันคงเหลือ และใช้รอบตัดเงินเดือนในการจัดกลุ่มข้อมูล</div></div>
@@ -315,6 +319,7 @@ function migrateSettings(old,st){
   st.v=2;return st;
 }
 function cleanShifts(o){const r={};if(o&&typeof o==='object')Object.entries(o).forEach(([k,v])=>{if(/^\d{4}-\d{2}$/.test(k)&&v&&typeof v==='object')r[k]={day:Math.max(0,num(v.day)),night:Math.max(0,num(v.night))}});return r}
+function cleanSnaps(o){const r={};if(o&&typeof o==='object')Object.entries(o).forEach(([k,v])=>{if(/^\d{4}-\d{2}$/.test(k)&&v&&typeof v==='object'){const d=(v.ded&&typeof v.ded==='object')?v.ded:{},a=(v.allow&&typeof v.allow==='object')?v.allow:{};r[k]={salary:num(v.salary),allow:{travel:num(a.travel),other:num(a.other)},ded:{home:num(d.home),travel:num(d.travel),social:num(d.social),tax:num(d.tax),fund:num(d.fund),other:num(d.other)},shiftRate:num(v.shiftRate),actualNet:(v.actualNet==null||v.actualNet==='')?null:num(v.actualNet)}}});return r}
 function normalizeState(x){
   x=(x&&typeof x==='object')?x:{};
   const d=structuredClone(defaults),s=(x.settings&&typeof x.settings==='object')?x.settings:{};
@@ -324,7 +329,7 @@ function normalizeState(x){
       id:String(e.id??'').replace(/[^A-Za-z0-9_-]/g,'')||(Date.now().toString(36)+Math.random().toString(36).slice(2,7)),
       image:(typeof e.image==='string'&&(e.image.startsWith('data:image/')||e.image.startsWith('data:application/pdf;')))?e.image:''})),
     holidays:(Array.isArray(x.holidays)?x.holidays:[]).filter(e=>e&&typeof e==='object'&&typeof e.date==='string').map(e=>({...e,id:String(e.id??'').replace(/[^A-Za-z0-9_-]/g,'')||(Date.now().toString(36)+Math.random().toString(36).slice(2,7)),type:e.type==='normal'?'normal':'special'})),
-    shifts:cleanShifts(x.shifts),
+    shifts:cleanShifts(x.shifts),snapshots:cleanSnaps(x.snapshots),
     theme:x.theme==='dark'?'dark':'light'};
 }
 function loadLocalState(){try{return normalizeState(JSON.parse(localStorage.getItem('salaryFlow')||'null'))}catch(err){return normalizeState(null)}}
@@ -468,14 +473,29 @@ function fmtDate(d){return new Date(d+'T00:00:00').toLocaleDateString('th-TH',{d
 function iso(d){return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
 function monthKey(d){return d.slice(0,7)}
 function monthLabel(k){let [y,m]=k.split('-').map(Number);return new Date(y,m-1,1).toLocaleDateString('th-TH',{month:'short'})}
-function hourly(){let s=state.settings;return round2(num(s.salary)/(Math.max(1,num(s.days))*Math.max(1,num(s.hours))))}
-function otBreakdown(es){
+function cfgFor(k){const sn=(state.snapshots||{})[k],s=state.settings;return sn?{...s,salary:num(sn.salary),allow:{...s.allow,...sn.allow},ded:{...s.ded,...sn.ded},shiftRate:num(sn.shiftRate)}:s}
+function snap(){const s=state.settings;return {salary:num(s.salary),allow:{travel:num(s.allow.travel),other:num(s.allow.other)},ded:{...s.ded},shiftRate:num(s.shiftRate),actualNet:null}}
+function ensureSnapshots(){
+  state.snapshots=state.snapshots||{};
+  const cur=cycleKey(iso(today)),used=[...state.entries.map(e=>cycleKey(e.date)),...Object.keys(state.shifts||{}),...Object.keys(state.snapshots)].filter(k=>/^\d{4}-\d{2}$/.test(k)).sort();
+  if(!used.length)return false;
+  let ch=false,k=used[0],g=0;
+  while(k<cur&&g++<120){if(!state.snapshots[k]){state.snapshots[k]=snap();ch=true}k=shiftKey(k,1)}
+  return ch;
+}
+function hourly(c){let s=c||state.settings;return round2(num(s.salary)/(Math.max(1,num(s.days))*Math.max(1,num(s.hours))))}
+function otBreakdown(es,cfg){
   let by={1:{h:0,v:0},1.5:{h:0,v:0},2:{h:0,v:0},3:{h:0,v:0}};
+  if(!cfg){ // entries from several cycles: price each cycle with the rates that applied then
+    const g={};es.filter(e=>e.kind==='ot').forEach(e=>{const k=cycleKey(e.date);(g[k]=g[k]||[]).push(e)});
+    Object.entries(g).forEach(([k,list])=>{const b=otBreakdown(list,cfgFor(k));Object.keys(b).forEach(r=>{(by[r]=by[r]||{h:0,v:0});by[r].h+=b[r].h;by[r].v+=b[r].v})});
+    Object.values(by).forEach(x=>x.v=round2(x.v));return by;
+  }
   es.filter(e=>e.kind==='ot').forEach(e=>(Array.isArray(e.slots)?e.slots:[{hours:e.hours,rate:e.rate||1}]).forEach(x=>{let r=num(x.rate);(by[r]=by[r]||{h:0,v:0}).h+=num(x.hours)}));
-  Object.keys(by).forEach(r=>{by[r].v=round2(by[r].h*hourly()*(num(state.settings.rates[r])||num(r)))});
+  Object.keys(by).forEach(r=>{by[r].v=round2(by[r].h*hourly(cfg)*(num(cfg.rates[r])||num(r)))});
   return by;
 }
-function otValue(e){return round2(Object.values(otBreakdown([{...e,kind:'ot'}])).reduce((a,x)=>a+x.v,0))}
+function otValue(e){return round2(Object.values(otBreakdown([{...e,kind:'ot'}],cfgFor(cycleKey(e.date)))).reduce((a,x)=>a+x.v,0))}
 function lastDay(y,m){return new Date(y,m,0).getDate()}
 function cutDay(y,m){return Math.min(Math.min(31,Math.max(1,num(state.settings.cutEnd)||31)),lastDay(y,m))}
 function cycleKey(d){let [y,m,day]=String(d).split('-').map(Number);if(!y||!m||!day)return String(d).slice(0,7);if(day>cutDay(y,m)){m++;if(m>12){m=1;y++}}return y+'-'+String(m).padStart(2,'0')}
@@ -487,7 +507,7 @@ function payDateOf(k){let [y,m]=k.split('-').map(Number),p=Math.min(31,Math.max(
 function isMonth(e,k){return typeof e.date==='string'&&cycleKey(e.date)===k}
 function entriesOf(k){return state.entries.filter(e=>isMonth(e,k))}
 function totals(k){
-  let s=state.settings,es=entriesOf(k),by=otBreakdown(es),ot=round2(Object.values(by).reduce((a,x)=>a+x.v,0)),
+  let s=cfgFor(k),es=entriesOf(k),by=otBreakdown(es,s),ot=round2(Object.values(by).reduce((a,x)=>a+x.v,0)),
   extra=es.filter(e=>['income','bonus','shift'].includes(e.kind)).reduce((a,e)=>a+num(e.amount),0),shiftE=es.filter(e=>e.kind==='shift'),shift=shiftE.reduce((a,e)=>a+num(e.amount),0),shiftDays=shiftE.reduce((a,e)=>a+num(e.days),0),
   sh=monthShift(k),shiftM=round2(sh.night*num(s.shiftRate)),
   allow=num(s.allow.travel)+num(s.allow.other),
@@ -497,7 +517,7 @@ function totals(k){
   gross=round2(num(s.salary)+allow+ot+extra+shiftM),ded=round2(dedE+dedF);
   return {ot,extra:round2(extra+shiftM),shift:round2(shift+shiftM),shiftDays:shiftDays+sh.night,dayShift:sh.day,nightShift:sh.night,allow,by,dedE,dedF,ded,gross,net:round2(gross-ded),hours}
 }
-function showPage(p){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));$('page-'+p).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));let names={dashboard:'ภาพรวมการเงิน',calendar:'ปฏิทิน OT และวันลา',transactions:'รายได้และรายการหัก',analytics:'วิเคราะห์รายได้',goals:'เป้าหมายทางการเงิน',settings:'ตั้งค่าข้อมูลเงินเดือน'};$('pageTitle').textContent=names[p];$('sidebar').classList.remove('open');if(p==='calendar')renderCalendar()}
+function showPage(p){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));$('page-'+p).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));let names={dashboard:'ภาพรวมการเงิน',calendar:'ปฏิทิน OT และวันลา',transactions:'รายได้และรายการหัก',analytics:'วิเคราะห์รายได้',goals:'เป้าหมายทางการเงิน',history:'ประวัติรายเดือน',settings:'ตั้งค่าข้อมูลเงินเดือน'};$('pageTitle').textContent=names[p];$('sidebar').classList.remove('open');if(p==='calendar')renderCalendar();if(p==='history')renderHistory()}
 document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
 function themeCfg(){const a=state.autoDark||{};return {mode:['light','dark','auto'].includes(state.themeMode)?state.themeMode:(state.theme==='dark'?'dark':'light'),from:a.from||'18:00',to:a.to||'06:00'}}
 function toMin(t){const [h,m]=String(t||'0:0').split(':').map(Number);return (h||0)*60+(m||0)}
@@ -530,38 +550,93 @@ function shiftPreview(){const rate=num(state.settings.shiftRate),d=Math.max(0,nu
 function saveShift(){const k=$('shiftCycle').value;state.shifts=state.shifts||{};const day=Math.max(0,num($('shiftDay').value)),night=Math.max(0,num($('shiftNight').value));
  if(!day&&!night)delete state.shifts[k];else state.shifts[k]={day,night};persist();toast('บันทึกกะแล้ว')}
 function shiftStep(w,d){const el=$(w==='day'?'shiftDay':'shiftNight');el.value=Math.max(0,Math.min(31,num(el.value)+d));saveShift()}
-function saveShiftRate(){state.settings.shiftRate=Math.max(0,num($('shiftRateIn').value));persist();toast('บันทึกค่ากะกลางคืนแล้ว')}
-function renderAll(){applyTheme();$('todayLabel').textContent=today.toLocaleDateString('th-TH',{weekday:'short',day:'numeric',month:'short',year:'numeric'});$('sideName').textContent=state.settings.name||'My Workspace';renderDashboard();renderTransactions();renderLeaveRows();renderAnalytics();renderGoals();renderShiftCard();fillSettings();if($('page-calendar').classList.contains('active'))renderCalendar()}
+function saveShiftRate(){ensureSnapshots();state.settings.shiftRate=Math.max(0,num($('shiftRateIn').value));persist();toast('บันทึกค่ากะกลางคืนแล้ว')}
+function renderAll(){if(ensureSnapshots())saveLocal();applyTheme();$('todayLabel').textContent=today.toLocaleDateString('th-TH',{weekday:'short',day:'numeric',month:'short',year:'numeric'});$('sideName').textContent=state.settings.name||'My Workspace';renderDashboard();renderTransactions();renderLeaveRows();renderAnalytics();renderGoals();renderShiftCard();renderHistory();fillSettings();if($('page-calendar').classList.contains('active'))renderCalendar()}
 
-function renderSlip(){
-  let sel=$('slipCycle');if(!sel)return;
-  let cur=cycleKey(iso(today)),keys=[...new Set([cur,...state.entries.map(e=>cycleKey(e.date))])].sort().reverse(),prev=sel.value;
-  sel.innerHTML=keys.map(k=>`<option value="${k}">${monthLabel(k)} ${Number(k.slice(0,4))+543} · ${rangeText(k)}</option>`).join('');
-  sel.value=keys.includes(prev)?prev:cur;
-  let k=sel.value,t=totals(k),s=state.settings,row=(a,b,c,cls)=>`<tr${cls?` class="${cls}"`:''}><td>${a}</td><td>${b}</td><td style="text-align:right">${c}</td></tr>`;
+function slipRowsHTML(k){
+  let t=totals(k),s=cfgFor(k),row=(a,b,c)=>`<tr><td>${a}</td><td>${b}</td><td style="text-align:right">${c}</td></tr>`;
   let nm={1.5:'โอทีปกติ (X1.5)',1:'โอทีวันหยุด (X1)',2:'โอทีวันหยุด (X2)',3:'โอทีวันหยุด (X3)'},h=[];
   h.push(row('เงินเดือน','',money(s.salary)));
   if(t.allow)h.push(row('ค่าเดินทาง / เงินได้ประจำ','',money(t.allow)));
   [1.5,1,2,3].forEach(r=>{if(t.by[r].h)h.push(row(nm[r],r1(t.by[r].h)+' ชม.',money(t.by[r].v)))});
-  if(t.shift)h.push(row('ค่าเข้ากะ',r1(t.shiftDays)+' วัน × '+money(s.shiftRate),money(t.shift)));if(round2(t.extra-t.shift))h.push(row('รายได้อื่น / โบนัส','',money(round2(t.extra-t.shift))));
+  if(t.shift)h.push(row('ค่าเข้ากะ',r1(t.shiftDays)+' วัน × '+money(s.shiftRate),money(t.shift)));
+  if(round2(t.extra-t.shift))h.push(row('รายได้อื่น / โบนัส','',money(round2(t.extra-t.shift))));
   h.push(row('<b>รายได้รวม</b>','','<b>'+money(t.gross)+'</b>'));
   h.push(row('ประกันสังคม','',money(s.ded.social)));
   h.push(row('หักภาษี','',money(s.ded.tax)));
   let other=round2(t.ded-num(s.ded.social)-num(s.ded.tax));if(other)h.push(row('รายการหักอื่น ๆ','',money(other)));
   h.push(row('<b>รวมรายการหัก</b>','','<b>'+money(t.ded)+'</b>'));
   h.push(row('<b>รายได้สุทธิ</b>','จ่าย '+shortDate(payDateOf(k)),'<b>'+money(t.net)+'</b>'));
-  $('slipRows').innerHTML=h.join('');
+  return h.join('');
 }
+function renderSlip(){
+  let sel=$('slipCycle');if(!sel)return;
+  let cur=cycleKey(iso(today)),keys=[...new Set([cur,...state.entries.map(e=>cycleKey(e.date))])].sort().reverse(),prev=sel.value;
+  sel.innerHTML=keys.map(k=>`<option value="${k}">${monthLabel(k)} ${Number(k.slice(0,4))+543} · ${rangeText(k)}</option>`).join('');
+  sel.value=keys.includes(prev)?prev:cur;
+  $('slipRows').innerHTML=slipRowsHTML(sel.value);
+}
+/* ===== History (ย้อนหลังรายรอบ) ===== */
+let histOpen=new Set(),histYear=null;
+function histUsedKeys(){return [...new Set([...state.entries.map(e=>cycleKey(e.date)),...Object.keys(state.shifts||{}),...Object.keys(state.snapshots||{}),cycleKey(iso(today))])].filter(k=>/^\d{4}-\d{2}$/.test(k)).sort()}
+function histHasData(k){return state.entries.some(e=>cycleKey(e.date)===k)||!!(state.shifts||{})[k]||!!(state.snapshots||{})[k]}
+function histKeys(){const u=histUsedKeys(),out=[];let k=u[0],g=0;while(k<=u[u.length-1]&&g++<240){out.push(k);k=shiftKey(k,1)}return out}
+function histEntryText(e){
+  if(e.kind==='ot'){const sl=(Array.isArray(e.slots)&&e.slots.length)?e.slots:[{hours:e.hours,rate:e.rate}];return sl.map(x=>'X'+num(x.rate)+' × '+r1(num(x.hours))+' ชม.').join(' + ')}
+  if(e.kind==='leave'){const lb={annual:'พักร้อน',sick:'ลาป่วย',personal:'ลากิจ',other:'อื่น ๆ'};return (lb[e.leaveType]||'ลา')+' '+num(e.days)+' วัน'}
+  if(e.kind==='shift')return num(e.days)+' วัน';
+  if(e.kind==='bonus'&&e.months)return num(e.months)+' เดือน';
+  return '';
+}
+function histCard(k){
+  const t=totals(k),c=cfgFor(k),sn=(state.snapshots||{})[k]||{},pk=shiftKey(k,-1),pt=histHasData(pk)?totals(pk):null,d=pt?round2(t.net-pt.net):null,chips=[];
+  if(k===cycleKey(iso(today)))chips.push('<span class="tag up">รอบปัจจุบัน</span>');
+  if(t.hours)chips.push(`<span class="tag">OT ${r1(t.hours)} ชม. · ${money(t.ot)}</span>`);
+  if(t.shift)chips.push(`<span class="tag">กะกลางคืน ${r1(t.shiftDays)} วัน · ${money(t.shift)}</span>`);
+  if(t.dayShift)chips.push(`<span class="tag">กะกลางวัน ${t.dayShift} วัน</span>`);
+  if(d)chips.push(`<span class="tag ${d>0?'up':'down'}">${d>0?'▲':'▼'} ${money(Math.abs(d))} จากรอบก่อน</span>`);
+  if(sn.actualNet!=null){const df=round2(t.net-sn.actualNet);chips.push(Math.abs(df)<0.005?'<span class="tag up">✓ ตรงกับสลิปจริง</span>':`<span class="tag down">ต่างจากสลิปจริง ${df>0?'+':'−'}${money(Math.abs(df))}</span>`)}
+  const es=entriesOf(k).slice().sort((a,b)=>a.date.localeCompare(b.date)),sh=monthShift(k);
+  let list=es.map(e=>{const x=histEntryText(e);return `<div class="listitem"><div><b>${esc(e.title)}</b><div class="small muted">${fmtDate(e.date)} · ${kindLabel(e.kind)}${x?' · '+x:''}</div></div><b>${amountText(e)}</b></div>`}).join('');
+  if(sh.day||sh.night)list+=`<div class="listitem"><div><b>กะที่บันทึกในรอบนี้</b><div class="small muted">กลางวัน ${sh.day} · กลางคืน ${sh.night}</div></div><b>${money(round2(sh.night*num(c.shiftRate)))}</b></div>`;
+  if(!list)list='<div class="empty">ไม่มีรายการที่บันทึกในรอบนี้</div>';
+  return `<details class="card histcard" data-k="${k}"${histOpen.has(k)?' open':''} ontoggle="histToggle(this)"><summary><div class="histhead"><div><b>${monthLabel(k)} ${Number(k.slice(0,4))+543}</b><div class="small muted">${rangeText(k)} · จ่าย ${shortDate(payDateOf(k))}</div></div><div style="text-align:right"><b class="histnet">${money(t.net)}</b><div class="small muted">รายได้รวม ${money(t.gross)}</div></div></div><div class="histchips">${chips.join('')}</div></summary><div class="histbody"><div class="tablewrap"><table><tbody>${slipRowsHTML(k)}</tbody></table></div><h4>รายการที่บันทึกในรอบนี้</h4>${list}<div class="histactions"><button class="btn secondary" onclick="exportPayslip(false,'${k}')">⬇ Excel รอบนี้</button><button class="btn secondary" onclick="openCycleEdit('${k}')">✎ ปรับอัตราของรอบนี้</button></div></div></details>`;
+}
+function histToggle(el){const k=el.dataset.k;if(el.open)histOpen.add(k);else histOpen.delete(k)}
+function renderHistory(){
+  const box=$('histList');if(!box)return;
+  const keys=histKeys(),years=[...new Set(keys.map(k=>k.slice(0,4)))].sort().reverse(),curY=cycleKey(iso(today)).slice(0,4),sel=$('histYear');
+  if(!histYear||!years.includes(histYear))histYear=years.includes(curY)?curY:years[0];
+  sel.innerHTML=years.map(y=>`<option value="${y}">ปี ${Number(y)+543}</option>`).join('');sel.value=histYear;
+  const ks=keys.filter(k=>k.startsWith(histYear)).sort().reverse(),T=ks.map(totals),sum=f=>round2(T.reduce((a,x)=>a+f(x),0)),n=ks.length||1,
+  tax=round2(ks.reduce((a,k)=>a+num(cfgFor(k).ded.tax),0)),soc=round2(ks.reduce((a,k)=>a+num(cfgFor(k).ded.social),0)),
+  cards=[['รายได้รวม',sum(x=>x.gross),'ก่อนหักรายการหัก'],['รายได้สุทธิรวม',sum(x=>x.net),'เฉลี่ย '+money(round2(sum(x=>x.net)/n))+' ต่อรอบ'],['ค่า OT',sum(x=>x.ot),r1(sum(x=>x.hours))+' ชั่วโมง'],['ค่าเข้ากะ',sum(x=>x.shift),r1(sum(x=>x.shiftDays))+' วัน'],['ภาษีหัก ณ ที่จ่าย',tax,'ตามที่ตั้งไว้ในแต่ละรอบ'],['ประกันสังคม',soc,'สะสมในปีนี้']];
+  $('histSummary').innerHTML=cards.map(c=>`<div class="card"><div class="stathead">${c[0]}</div><div class="statvalue">${money(c[1])}</div><div class="statfoot">${c[2]}</div></div>`).join('');
+  box.innerHTML=ks.map(histCard).join('')||'<div class="empty">ยังไม่มีข้อมูล</div>';
+}
+function openCycleEdit(k){
+  const c=cfgFor(k),sn=(state.snapshots||{})[k]||{};editId=null;$('modal').classList.add('show');
+  $('modalTitle').textContent='อัตราของรอบ '+monthLabel(k)+' '+(Number(k.slice(0,4))+543);
+  $('modalDesc').textContent='ใช้เมื่อเงินเดือนหรือรายการหักของรอบนั้นต่างจากปัจจุบัน หรือเพื่อกรอกภาษีและยอดสุทธิจากสลิปจริง มีผลกับรอบนี้เท่านั้น';
+  const f=(id,label,v,extra='')=>`<div class="field"><label>${label}</label><input id="${id}" type="number" min="0" step="any" value="${v}" ${extra}></div>`;
+  $('modalBody').innerHTML=`<div class="formgrid">${f('ceSalary','เงินเดือน',num(c.salary))}${f('ceTravel','ค่าเดินทาง / เงินได้ประจำ',num(c.allow.travel))}${f('ceOther','เงินได้ประจำอื่น ๆ',num(c.allow.other))}${f('ceShift','ค่ากะกลางคืน (บาท/วัน)',num(c.shiftRate))}${f('ceSocial','ประกันสังคม',num(c.ded.social))}${f('ceTax','หักภาษี ณ ที่จ่าย',num(c.ded.tax))}<div class="field full"><label>ยอดสุทธิตามสลิปจริง (ไม่บังคับ ไว้เทียบกับที่แอปคำนวณ)</label><input id="ceActual" type="number" min="0" step="any" value="${sn.actualNet==null?'':sn.actualNet}" placeholder="เช่น 38137"></div></div>`;
+  $('modalSave').onclick=()=>{
+    state.snapshots=state.snapshots||{};const a=$('ceActual').value;
+    state.snapshots[k]={salary:num($('ceSalary').value),allow:{travel:num($('ceTravel').value),other:num($('ceOther').value)},ded:{...c.ded,social:num($('ceSocial').value),tax:num($('ceTax').value)},shiftRate:num($('ceShift').value),actualNet:a===''?null:num(a)};
+    closeModal();persist();toast('บันทึกอัตราของรอบนี้แล้ว');
+  };
+}
+
 function renderTax(){let curK=cycleKey(iso(today)),year=Number(curK.slice(0,4)),months=Number(curK.slice(5,7)),annual=0;for(let m=1;m<=months;m++){annual+=totals(year+'-'+String(m).padStart(2,'0')).gross}let projected=annual+(12-months)*(num(state.settings.salary)+num(state.settings.allow.travel)+num(state.settings.allow.other)),expense=Math.min(projected*.5,100000),deduct=Object.values(state.settings.tax||{}).reduce((a,v)=>a+num(v),0)+num(state.settings.ded.social)*12+num(state.settings.ded.fund)*12,taxable=Math.max(0,projected-expense-deduct),brackets=[[150000,0],[150000,.05],[200000,.1],[250000,.15],[250000,.2],[1000000,.25],[3000000,.3],[Infinity,.35]],left=taxable,tax=0;for(let [cap,rate] of brackets){let part=Math.min(left,cap);if(part>0)tax+=part*rate;left-=part;if(left<=0)break}let room=Math.max(0,150000-taxable),taxDed=Object.values(state.settings.tax||{}).reduce((a,v)=>a+num(v),0)+num(state.settings.ded.social)*12+num(state.settings.ded.fund)*12;if($('taxDeductionTotal'))$('taxDeductionTotal').textContent=money(taxDed);if($('taxAnnualIncome')){$('taxAnnualIncome').textContent=money(annual);$('taxEstimate').textContent=money(tax);$('taxableIncome').textContent='เงินได้สุทธิประมาณ '+money(taxable)+' · คาดการณ์รายได้ทั้งปี '+money(projected);$('taxRoom').textContent=room?('เหลือ '+money(room)+' ก่อนเกิน 150,000'): 'เกินเกณฑ์แล้ว';$('taxProgress').style.width=Math.min(100,taxable/150000*100)+'%';$('taxThresholdText').textContent='เงินได้สุทธิเทียบเกณฑ์ 150,000 บาท'}} 
 function renderDashboard(){let k=cycleKey(iso(today)),t=totals(k),s=state.settings;renderTax();if($('cycleRange'))$('cycleRange').textContent='รอบ '+rangeText(k)+' · จ่าย '+shortDate(payDateOf(k));renderSlip();$('statGross').textContent=money(t.gross);$('statOT').textContent=money(t.ot);$('otHours').textContent=t.hours.toFixed(1)+' ชั่วโมงในรอบนี้';$('statNet').textContent=money(t.net);let p=Math.min(31,Math.max(1,num(s.payday)||1)),payOn=(y,m)=>new Date(y,m,Math.min(p,new Date(y,m+1,0).getDate())),sod=new Date(today.getFullYear(),today.getMonth(),today.getDate()),next=payOn(today.getFullYear(),today.getMonth());if(next<sod)next=payOn(today.getFullYear(),today.getMonth()+1);let days=Math.round((next-sod)/86400000);$('payCountdown').textContent=days===0?'วันนี้':days+' วัน';$('payDateText').textContent='เงินเดือนออก '+next.toLocaleDateString('th-TH',{day:'numeric',month:'long'});$('goalActual').textContent=money(t.gross);$('goalTarget').textContent=money(s.goal);let pct=s.goal?Math.min(100,t.gross/s.goal*100):0;$('goalPercent').textContent=pct.toFixed(0)+'%';$('goalProgress').style.width=pct+'%';$('goalRing').style.setProperty('--pct',pct+'%');$('goalRingText').textContent=pct.toFixed(0)+'%';$('totalHours').textContent=t.hours.toFixed(1)+' ชม.';let breakdown=[1,1.5,2,3].map(r=>'X'+r+': '+r1(t.by[r].h)+'h').join(' · ');$('otBreakdown').textContent=breakdown;let used={annual:0,sick:0,personal:0,other:0};state.entries.filter(e=>e.kind==='leave'&&String(e.leaveStart||e.date).slice(0,4)===String(today.getFullYear())).forEach(e=>used[e.leaveType]=(used[e.leaveType]||0)+num(e.days||1));let rem=['annual','sick','personal','other'].reduce((a,tp)=>a+Math.max(0,num(s.leave[tp])-num(used[tp])),0);$('leaveRemain').textContent=r1(rem)+' วัน';$('leaveUsed').textContent=`พักร้อน ${used.annual}/${s.leave.annual} · ป่วย ${used.sick}/${s.leave.sick} · กิจ ${used.personal}/${s.leave.personal} · อื่น ๆ ${used.other}/${s.leave.other||0}`;let bonuses=state.entries.filter(e=>e.kind==='bonus'&&e.date?.startsWith(String(today.getFullYear()))),btotal=bonuses.reduce((a,e)=>a+num(e.amount),0);$('bonusYear').textContent=money(btotal);$('bonusMeta').textContent=bonuses.length+' ครั้ง · '+r1(bonuses.reduce((a,e)=>a+num(e.months),0))+' เดือน';let recent=[...state.entries].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,5);$('recentRows').innerHTML=recent.length?recent.map(e=>`<tr><td>${fmtDate(e.date)}</td><td>${esc(e.title)}</td><td>${kindLabel(e.kind)}</td><td>${amountText(e)}</td></tr>`).join(''):'<tr><td colspan="4" class="empty">ยังไม่มีข้อมูล เริ่มบันทึกรายการแรกได้เลย</td></tr>';drawChart('incomeChart',6)}
 function drawChart(id,count){let arr=[];let curK=cycleKey(iso(today));for(let i=count-1;i>=0;i--){let k=shiftKey(curK,-i),t=totals(k);arr.push({label:monthLabel(k),value:t.gross})}let max=Math.max(1,...arr.map(x=>x.value));$(id).innerHTML=arr.map(x=>`<div class="barwrap"><div class="barvalue">${x.value?Math.round(x.value/1000)+'k':''}</div><div class="bar" style="height:${Math.max(3,x.value/max*75)}%"></div><div class="barlabel">${x.label}</div></div>`).join('')}
 function renderTransactions(){let es=[...state.entries].sort((a,b)=>b.date.localeCompare(a.date));let yr=String(today.getFullYear()),inYr=e=>e.date.startsWith(yr),extra=es.filter(e=>(e.kind==='income'||e.kind==='shift')&&inYr(e)).reduce((a,e)=>a+num(e.amount),0),ded=es.filter(e=>e.kind==='deduction'&&inYr(e)).reduce((a,e)=>a+num(e.amount),0),bon=es.filter(e=>e.kind==='bonus'&&inYr(e)).reduce((a,e)=>a+num(e.amount),0);$('extraIncome').textContent=money(extra);$('deductionTotal').textContent=money(ded);$('bonusTotal').textContent=money(bon);$('otherNet').textContent=money(extra+bon-ded);$('transactionRows').innerHTML=es.length?es.map(e=>`<tr><td>${fmtDate(e.date)}</td><td>${esc(e.title)}</td><td>${kindLabel(e.kind)}</td><td>${esc(e.note||'—')}</td><td>${amountText(e)}</td><td><button class="btn danger" onclick="deleteEntry('${e.id}')">ลบ</button></td></tr>`).join(''):'<tr><td colspan="6" class="empty">ยังไม่มีรายการ</td></tr>'}
-function renderAnalytics(){drawChart('analyticsChart',12);let years=[...new Set(state.entries.filter(e=>e.kind==='bonus').map(e=>e.date.slice(0,4)))].sort().reverse();$('bonusYears').innerHTML=years.length?years.map(y=>{let es=state.entries.filter(e=>e.kind==='bonus'&&e.date.startsWith(y));return `<div class="listitem"><div><b>${y}</b><div class="small muted">${es.length} ครั้ง · ${r1(es.reduce((a,e)=>a+num(e.months),0))} เดือน</div></div><b>${money(es.reduce((a,e)=>a+num(e.amount),0))}</b></div>`}).join(''):'<div class="empty">บันทึกโบนัสเพื่อดูสถิติรายปี</div>';let yrEs=state.entries.filter(e=>e.kind==='ot'&&e.date.startsWith(String(today.getFullYear()))),by=otBreakdown(yrEs);$('rateStats').innerHTML=[1,1.5,2,3].map(r=>`<div class="listitem"><span><b>X${r}</b><div class="small muted">${r1(by[r].h).toFixed(1)} ชั่วโมง</div></span><b>${money(by[r].v)}</b></div>`).join('');let curK=cycleKey(iso(today)),keys=[...new Set(state.entries.map(e=>cycleKey(e.date)))];for(let i=0;i<6;i++)keys.push(shiftKey(curK,-i));keys=[...new Set(keys)].sort().reverse();$('monthlyRows').innerHTML=keys.map(k=>{let t=totals(k);return `<tr><td>${monthLabel(k)} ${Number(k.slice(0,4))+543}<div class="small muted">${rangeText(k)}</div></td><td>${money(state.settings.salary)}</td><td>${money(t.ot)}</td><td>${money(t.extra+t.allow)}</td><td>${money(t.ded)}</td><td><b>${money(t.net)}</b></td></tr>`}).join('')}
+function renderAnalytics(){drawChart('analyticsChart',12);let years=[...new Set(state.entries.filter(e=>e.kind==='bonus').map(e=>e.date.slice(0,4)))].sort().reverse();$('bonusYears').innerHTML=years.length?years.map(y=>{let es=state.entries.filter(e=>e.kind==='bonus'&&e.date.startsWith(y));return `<div class="listitem"><div><b>${y}</b><div class="small muted">${es.length} ครั้ง · ${r1(es.reduce((a,e)=>a+num(e.months),0))} เดือน</div></div><b>${money(es.reduce((a,e)=>a+num(e.amount),0))}</b></div>`}).join(''):'<div class="empty">บันทึกโบนัสเพื่อดูสถิติรายปี</div>';let yrEs=state.entries.filter(e=>e.kind==='ot'&&e.date.startsWith(String(today.getFullYear()))),by=otBreakdown(yrEs);$('rateStats').innerHTML=[1,1.5,2,3].map(r=>`<div class="listitem"><span><b>X${r}</b><div class="small muted">${r1(by[r].h).toFixed(1)} ชั่วโมง</div></span><b>${money(by[r].v)}</b></div>`).join('');let curK=cycleKey(iso(today)),keys=[...new Set(state.entries.map(e=>cycleKey(e.date)))];for(let i=0;i<6;i++)keys.push(shiftKey(curK,-i));keys=[...new Set(keys)].sort().reverse();$('monthlyRows').innerHTML=keys.map(k=>{let t=totals(k);return `<tr><td>${monthLabel(k)} ${Number(k.slice(0,4))+543}<div class="small muted">${rangeText(k)}</div></td><td>${money(cfgFor(k).salary)}</td><td>${money(t.ot)}</td><td>${money(t.extra+t.allow)}</td><td>${money(t.ded)}</td><td><b>${money(t.net)}</b></td></tr>`}).join('')}
 function renderGoals(){$('goalInput').value=state.settings.goal||0;forecast()}
 function forecast(){let h=num($('forecastHours')?.value);[1,1.5,2,3].forEach(r=>{let id='forecastX'+String(r).replace('.','');if($(id))$(id).textContent=money(h*hourly()*(num(state.settings.rates[r])||r))})}
 function saveGoal(){state.settings.goal=num($('goalInput').value);persist();toast('บันทึกเป้าหมายแล้ว')}
 function fillSettings(){let s=state.settings;const map={sName:s.name,sSalary:s.salary,sHours:s.hours,sDays:s.days,r1:s.rates[1],r15:s.rates[1.5],r2:s.rates[2],r3:s.rates[3],sCutStart:s.cutStart,sCutEnd:s.cutEnd,sAllowTravel:s.allow.travel,sShiftRate:s.shiftRate,sAllowOther:s.allow.other,sPayday:s.payday,sGoal:s.goal,leaveAnnual:s.leave.annual,sickAnnual:s.leave.sick,personalAnnual:s.leave.personal,otherAnnual:s.leave.other||0,dedHome:s.ded.home,dedTravel:s.ded.travel,dedSocial:s.ded.social,dedTax:s.ded.tax,dedFund:s.ded.fund,dedOther:s.ded.other,taxPersonal:s.tax.personal,taxSpouse:s.tax.spouse,taxChildren:s.tax.children,taxParents:s.tax.parents,taxDisabled:s.tax.disabled,taxLife:s.tax.life,taxHealth:s.tax.health,taxParentHealth:s.tax.parentHealth,taxRMF:s.tax.rmf,taxThaiESG:s.tax.thaiESG,taxRetirement:s.tax.retirement,taxMortgage:s.tax.mortgage,taxDonation:s.tax.donation,taxDonation2:s.tax.donation2,taxOther:s.tax.other};Object.entries(map).forEach(([id,v])=>{if($(id)&&document.activeElement!==$(id))$(id).value=v??0});if($('hourlyPreview'))$('hourlyPreview').textContent='ค่าแรงต่อชั่วโมง = เงินเดือน ÷ ('+Math.max(1,num(s.days))+' วัน × '+Math.max(1,num(s.hours))+' ชม.) = '+money(hourly())+' (ปัดเป็นทศนิยม 2 ตำแหน่งเหมือนสลิป)'}
-function saveSettings(){let s=state.settings;s.name=$('sName').value||'My Workspace';s.salary=num($('sSalary').value);s.hours=Math.max(1,num($('sHours').value));s.days=Math.max(1,num($('sDays').value));s.rates={1:num($('r1').value),1.5:num($('r15').value),2:num($('r2').value),3:num($('r3').value)};const d31=(id,dv)=>Math.min(31,Math.max(1,num($(id).value)||dv));s.cutEnd=d31('sCutEnd',25);s.cutStart=s.cutEnd>=31?1:s.cutEnd+1;s.payday=d31('sPayday',5);s.allow={travel:num($('sAllowTravel').value),other:num($('sAllowOther').value)};s.shiftRate=num($('sShiftRate').value);s.goal=num($('sGoal').value);s.leave={annual:num($('leaveAnnual').value),sick:num($('sickAnnual').value),personal:num($('personalAnnual').value),other:num($('otherAnnual').value)};s.ded={home:num($('dedHome').value),travel:num($('dedTravel').value),social:num($('dedSocial').value),tax:num($('dedTax').value),fund:num($('dedFund').value),other:num($('dedOther').value)};s.tax={personal:num($('taxPersonal').value),spouse:num($('taxSpouse').value),children:num($('taxChildren').value),parents:num($('taxParents').value),disabled:num($('taxDisabled').value),life:num($('taxLife').value),health:num($('taxHealth').value),parentHealth:num($('taxParentHealth').value),rmf:num($('taxRMF').value),thaiESG:num($('taxThaiESG').value),retirement:num($('taxRetirement').value),mortgage:num($('taxMortgage').value),donation:num($('taxDonation').value),donation2:num($('taxDonation2').value),other:num($('taxOther').value)};persist();toast('บันทึกการตั้งค่าเรียบร้อย')}
+function saveSettings(){ensureSnapshots();let s=state.settings;s.name=$('sName').value||'My Workspace';s.salary=num($('sSalary').value);s.hours=Math.max(1,num($('sHours').value));s.days=Math.max(1,num($('sDays').value));s.rates={1:num($('r1').value),1.5:num($('r15').value),2:num($('r2').value),3:num($('r3').value)};const d31=(id,dv)=>Math.min(31,Math.max(1,num($(id).value)||dv));s.cutEnd=d31('sCutEnd',25);s.cutStart=s.cutEnd>=31?1:s.cutEnd+1;s.payday=d31('sPayday',5);s.allow={travel:num($('sAllowTravel').value),other:num($('sAllowOther').value)};s.shiftRate=num($('sShiftRate').value);s.goal=num($('sGoal').value);s.leave={annual:num($('leaveAnnual').value),sick:num($('sickAnnual').value),personal:num($('personalAnnual').value),other:num($('otherAnnual').value)};s.ded={home:num($('dedHome').value),travel:num($('dedTravel').value),social:num($('dedSocial').value),tax:num($('dedTax').value),fund:num($('dedFund').value),other:num($('dedOther').value)};s.tax={personal:num($('taxPersonal').value),spouse:num($('taxSpouse').value),children:num($('taxChildren').value),parents:num($('taxParents').value),disabled:num($('taxDisabled').value),life:num($('taxLife').value),health:num($('taxHealth').value),parentHealth:num($('taxParentHealth').value),rmf:num($('taxRMF').value),thaiESG:num($('taxThaiESG').value),retirement:num($('taxRetirement').value),mortgage:num($('taxMortgage').value),donation:num($('taxDonation').value),donation2:num($('taxDonation2').value),other:num($('taxOther').value)};persist();toast('บันทึกการตั้งค่าเรียบร้อย')}
 function changeMonth(n){calDate.setMonth(calDate.getMonth()+n);renderCalendar()}function goToday(){calDate=new Date(today.getFullYear(),today.getMonth(),1);selectedDate=iso(today);renderCalendar()}
 function renderCalendar(){let y=calDate.getFullYear(),m=calDate.getMonth(),first=new Date(y,m,1),start=(first.getDay()+6)%7,days=new Date(y,m+1,0).getDate();$('monthName').textContent=first.toLocaleDateString('th-TH',{month:'long',year:'numeric'});$('selectedDateLabel').textContent=fmtDate(selectedDate);let names=['จ','อ','พ','พฤ','ศ','ส','อา'];let out=names.map(n=>`<div class="weekday">${n}</div>`).join('');for(let i=0;i<42;i++){let day=i-start+1,d=new Date(y,m,day),key=iso(d),valid=day>0&&day<=days,events=entriesOnDay(key),hol=state.holidays.filter(e=>e.date===key);out+=`<button class="day ${valid?'':'other'} ${key===iso(today)?'today':''} ${key===selectedDate?'selected':''}" onclick="selectDate('${key}')"><span class="num">${d.getDate()}</span>${events.slice(0,2).map(e=>`<span class="eventtag ${e.kind==='ot'?'ot':e.kind==='leave'?'leave':''}">${esc(e.title)}</span>`).join('')}${hol.map(e=>`<span class="eventtag holiday">${esc(e.title)}</span>`).join('')}</button>`} $('calendarGrid').innerHTML=out;renderDayDetails()}
 function selectDate(k){selectedDate=k;renderCalendar()}
@@ -720,7 +795,7 @@ function buildXlsx(sheets){
 const fullDateTH=d=>d.toLocaleDateString('th-TH',{day:'numeric',month:'long',year:'numeric'});
 function newSheet(name,cols){const sh={name:String(name).replace(/[\[\]:*?\/\\]/g,'').slice(0,31),cols,rows:[],merges:[]};sh.R=(c,ht)=>{sh.rows.push({c,ht});return sh.rows.length};sh.M=(r,last)=>sh.merges.push('A'+r+':'+last+r);return sh}
 function paySheet(k){
-  const s=state.settings,t=totals(k),sh=newSheet(monthLabel(k)+' '+(Number(k.slice(0,4))+543),[8,52,14,10,22]),R=sh.R;
+  const s=cfgFor(k),t=totals(k),sh=newSheet(monthLabel(k)+' '+(Number(k.slice(0,4))+543),[8,52,14,10,22]),R=sh.R;
   sh.M(R([{v:'สรุปรายได้และรายการหักประจำเดือน',s:S.title},null,null,null,null],36),'E');
   sh.M(R([{v:'รอบเงินเดือน '+rangeText(k)+' · วันที่จ่าย '+fullDateTH(payDateOf(k)),s:S.sub},null,null,null,null]),'E');
   sh.M(R([{v:'ชื่อ: '+(s.name||'-'),s:S.sub},null,null,null,null]),'E');
@@ -744,7 +819,7 @@ function paySheet(k){
   const b2=sh.rows.length,td=R([{v:'',s:S.tot},{v:'รวมรายการหัก',s:S.tot},{v:'',s:S.tot},{v:'บาท',s:S.tot},{v:t.ded,f:`SUM(E${a}:E${b2})`,s:S.totm}]);
   R([{v:'',s:S.net},{v:'รายได้สุทธิ',s:S.net},{v:'',s:S.net},{v:'บาท',s:S.net},{v:t.net,f:`E${ti}-E${td}`,s:S.netm}],32);
   R([]);
-  sh.M(R([{v:'ฐานค่าแรงโดยประมาณ '+money(hourly())+' ต่อชั่วโมง (เงินเดือน ÷ '+num(s.days)+' วัน ÷ '+num(s.hours)+' ชม.)',s:S.note},null,null,null,null]),'E');
+  sh.M(R([{v:'ฐานค่าแรงโดยประมาณ '+money(hourly(s))+' ต่อชั่วโมง (เงินเดือน ÷ '+num(s.days)+' วัน ÷ '+num(s.hours)+' ชม.)',s:S.note},null,null,null,null]),'E');
   sh.M(R([{v:'เป็นตัวเลขประมาณการ โปรดตรวจสอบกับสลิปเงินเดือนจริง · จัดทำโดย I HAVE MONEY วันที่ '+fullDateTH(new Date()),s:S.note},null,null,null,null]),'E');
   R([]);
   sh.M(R([{v:'รายละเอียดรายการที่บันทึกในรอบนี้',s:S.bold},null,null,null,null]),'E');
@@ -766,9 +841,9 @@ function yearSheet(y,keys){
   R([{v:'รวมทั้งปี',s:S.tot},...['B','C','D','E','F'].map(c=>({v:round2(sum(c)),f:`SUM(${c}${a}:${c}${b})`,s:S.totm}))],30);
   return sh;
 }
-function exportPayslip(all){
+function exportPayslip(all,kk){
   try{
-    const k=($('slipCycle')&&$('slipCycle').value)||cycleKey(iso(today)),y=Number(k.slice(0,4)),cur=cycleKey(iso(today));
+    const k=kk||($('slipCycle')&&$('slipCycle').value)||cycleKey(iso(today)),y=Number(k.slice(0,4)),cur=cycleKey(iso(today));
     let sheets,fn;
     if(all){const keys=[];for(let m=1;m<=12;m++){const kk=y+'-'+String(m).padStart(2,'0');if(kk<=cur)keys.push(kk)}
       sheets=[yearSheet(y,keys),...keys.map(paySheet)];fn='I-HAVE-MONEY-payslip-'+(y+543)+'.xlsx'}
